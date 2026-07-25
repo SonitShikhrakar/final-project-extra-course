@@ -1,1 +1,39 @@
+:root {
+    
+    /* ZOVIRA Brand Colors */
+    --primary-color: #070606;
+    --primary-dark: #040505;
+    --secondary-color: #f4a261;
+    --accent-color: #2a9d8f;
+  
 
+    /* Background Colors */
+    --background-color: #ffffff;
+    --section-background: #f8fafc;
+    --dark-background: #0f172a;
+
+    /* Text Colors */
+    --heading-color: #000000;
+    --text-color: #0c0d0e;
+    --light-text: #ffffff;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 64px;
+
+    /* Typography */
+    --font-family: Arial, sans-serif;
+    
+
+    /* Border Radius */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
