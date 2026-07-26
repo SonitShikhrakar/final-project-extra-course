@@ -580,3 +580,358 @@ if (searchInput) {
 // ========================================
 
 fetchDestinations();
+// ========================================
+// COMMIT 6
+// CONTACT FORM + VALIDATION
+// ========================================
+
+const contactForm =
+    document.getElementById("contactForm");
+
+const nameInput =
+    document.getElementById("name");
+
+const emailInput =
+    document.getElementById("email");
+
+const destinationInput =
+    document.getElementById("travelDestination");
+
+const travelDateInput =
+    document.getElementById("travelDate");
+
+const messageInput =
+    document.getElementById("message");
+
+const nameError =
+    document.getElementById("nameError");
+
+const emailError =
+    document.getElementById("emailError");
+
+const destinationError =
+    document.getElementById("destinationError");
+
+const dateError =
+    document.getElementById("dateError");
+
+const messageError =
+    document.getElementById("messageError");
+
+const formSuccess =
+    document.getElementById("formSuccess");
+
+
+// ========================================
+// FORM SUBMISSION
+// ========================================
+
+if (contactForm) {
+
+    contactForm.addEventListener(
+        "submit",
+        function (event) {
+
+            // Stop page from refreshing
+
+            event.preventDefault();
+
+
+            // Clear previous messages
+
+            nameError.textContent = "";
+            emailError.textContent = "";
+            destinationError.textContent = "";
+            dateError.textContent = "";
+            messageError.textContent = "";
+
+            formSuccess.textContent = "";
+
+            formSuccess.classList.remove("show");
+
+
+            // Remove previous styles
+
+            nameInput.classList.remove(
+                "input-error",
+                "input-success"
+            );
+
+            emailInput.classList.remove(
+                "input-error",
+                "input-success"
+            );
+
+            destinationInput.classList.remove(
+                "input-error",
+                "input-success"
+            );
+
+            travelDateInput.classList.remove(
+                "input-error",
+                "input-success"
+            );
+
+            messageInput.classList.remove(
+                "input-error",
+                "input-success"
+            );
+
+
+            let isValid = true;
+
+
+            // ========================================
+            // NAME VALIDATION
+            // ========================================
+
+            const name =
+                nameInput.value.trim();
+
+
+            if (name === "") {
+
+                nameError.textContent =
+                    "Please enter your name.";
+
+                nameInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else if (name.length < 3) {
+
+                nameError.textContent =
+                    "Name must be at least 3 characters.";
+
+                nameInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else {
+
+                nameInput.classList.add(
+                    "input-success"
+                );
+
+            }
+
+
+            // ========================================
+            // EMAIL VALIDATION
+            // ========================================
+
+            const email =
+                emailInput.value.trim();
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (email === "") {
+
+                emailError.textContent =
+                    "Please enter your email.";
+
+                emailInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else if (
+                !emailPattern.test(email)
+            ) {
+
+                emailError.textContent =
+                    "Please enter a valid email address.";
+
+                emailInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else {
+
+                emailInput.classList.add(
+                    "input-success"
+                );
+
+            }
+
+
+            // ========================================
+            // DESTINATION VALIDATION
+            // ========================================
+
+            const destination =
+                destinationInput.value.trim();
+
+
+            if (destination === "") {
+
+                destinationError.textContent =
+                    "Please enter your preferred destination.";
+
+                destinationInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else {
+
+                destinationInput.classList.add(
+                    "input-success"
+                );
+
+            }
+
+
+            // ========================================
+            // DATE VALIDATION
+            // ========================================
+
+            const travelDate =
+                travelDateInput.value;
+
+
+            if (travelDate === "") {
+
+                dateError.textContent =
+                    "Please select a travel date.";
+
+                travelDateInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else {
+
+                const selectedDate =
+                    new Date(travelDate);
+
+                const today =
+                    new Date();
+
+                today.setHours(
+                    0,
+                    0,
+                    0,
+                    0
+                );
+
+
+                if (selectedDate < today) {
+
+                    dateError.textContent =
+                        "Travel date cannot be in the past.";
+
+                    travelDateInput.classList.add(
+                        "input-error"
+                    );
+
+                    isValid = false;
+
+                } else {
+
+                    travelDateInput.classList.add(
+                        "input-success"
+                    );
+
+                }
+
+            }
+
+
+            // ========================================
+            // MESSAGE VALIDATION
+            // ========================================
+
+            const message =
+                messageInput.value.trim();
+
+
+            if (message === "") {
+
+                messageError.textContent =
+                    "Please enter a message.";
+
+                messageInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else if (message.length < 10) {
+
+                messageError.textContent =
+                    "Message must be at least 10 characters.";
+
+                messageInput.classList.add(
+                    "input-error"
+                );
+
+                isValid = false;
+
+            } else {
+
+                messageInput.classList.add(
+                    "input-success"
+                );
+
+            }
+
+
+            // ========================================
+            // SUCCESS
+            // ========================================
+
+            if (isValid) {
+
+                formSuccess.textContent =
+                    "Thank you! Your travel request has been submitted successfully.";
+
+                formSuccess.classList.add(
+                    "show"
+                );
+
+
+                // Reset form
+
+                contactForm.reset();
+
+
+                // Remove green borders
+
+                nameInput.classList.remove(
+                    "input-success"
+                );
+
+                emailInput.classList.remove(
+                    "input-success"
+                );
+
+                destinationInput.classList.remove(
+                    "input-success"
+                );
+
+                travelDateInput.classList.remove(
+                    "input-success"
+                );
+
+                messageInput.classList.remove(
+                    "input-success"
+                );
+
+            }
+
+        }
+    );
+
+}

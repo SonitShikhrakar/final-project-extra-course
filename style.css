@@ -515,3 +515,98 @@ footer {
     }
 
 }
+
+/* ========================================
+   COMMIT 6 - CONTACT FORM
+======================================== */
+
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    background-color: var(--background-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+
+/* Form Labels */
+
+.contact-form .form-label {
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+/* Form Inputs */
+
+.contact-form .form-control {
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+/* Input Focus */
+
+.contact-form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Error Messages */
+
+.error-message {
+    min-height: 20px;
+    margin-top: 5px;
+    color: #dc3545;
+    font-size: 14px;
+}
+
+/* Invalid Input */
+
+.contact-form .input-error {
+    border-color: #dc3545;
+}
+
+/* Valid Input */
+
+.contact-form .input-success {
+    border-color: #198754;
+}
+
+/* Submit Button */
+
+.contact-form .btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: var(--spacing-sm);
+}
+
+/* Success Message */
+
+.success-message {
+    display: none;
+    margin-top: var(--spacing-md);
+    padding: 12px;
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Show Success Message */
+
+.success-message.show {
+    display: block;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .contact-form {
+        padding: var(--spacing-md);
+    }
+
+}
